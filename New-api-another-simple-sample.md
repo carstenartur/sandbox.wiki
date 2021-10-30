@@ -192,6 +192,8 @@ Because of some new features the amount of parameters changed.
 2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
 3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
 
+### Using method references
+
 ```java
 	private void astnodeprocessorend(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
 		String x = "End   "+node.getNodeType() + " :" + node;
@@ -215,6 +217,7 @@ Because of some new features the amount of parameters changed.
 	});
 	hv.build(cunit1);
 ```
+### Using lambda expressions
 Instead of method references you can of course use lambda expresssions
 
 ```java

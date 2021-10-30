@@ -141,3 +141,64 @@ coll=null	117	class org.eclipse.jdt.core.dom.VariableDeclarationFragment
 	});
 	hv.build(cunit1);
 ```
+
+# Use fluent style for visiting with `ASTProcessor`
+
+Here we search for all variable declarations with type `Iterator`. 
+
+```java
+	ReferenceHolder<String, Object> dataholder = new ReferenceHolder<>();
+	ASTProcessor<ReferenceHolder<String, Object>,String,Object> astp=new ASTProcessor<>(dataholder, null);
+	astp.callVariableDeclarationStatementVisitor(Iterator.class,(node,holder) -> {
+		holder.put("init", node);
+		List<String> computeVarName = computeVarName((VariableDeclarationStatement)node);
+		holder.put("initvarname", computeVarName.get(0));
+		System.out.println("init "+node.getNodeType() + " :" + node);
+		return true;
+	}).build(cunit2);
+```
+
+# More complex sample of fluent style for visiting with `ASTProcessor`
+
+Here we search for all variable declarations with type `Iterator`. 
+
+```java
+	ReferenceHolder<String, Object> dataholder = new ReferenceHolder<>();
+	ASTProcessor<ReferenceHolder<String, Object>, String, Object> astp=new ASTProcessor<>(dataholder, null);
+	astp.callVariableDeclarationStatementVisitor(Iterator.class,(node,holder) -> {
+		/**
+		 * This lambda expression is called for all VariableDeclarationStatement of type Iterator
+		 */
+		holder.put("init", node);
+		List<String> computeVarName = computeVarName((VariableDeclarationStatement)node);
+		holder.put("initvarname", computeVarName.get(0));
+		return true;
+	},s -> s.getParent()).callWhileStatementVisitor((node,holder) -> {
+		/**
+		 * This lambda expression is called for all WhileStatements below the parent of each VariableDeclarationStatement
+		 */
+		holder.put("while", node);
+		String name = computeNextVarname((WhileStatement)node);
+		holder.put("whilevarname", name);
+		return true;
+	}, s -> ((WhileStatement)s).getBody()).callMethodInvocationVisitor("next",(node,holder) -> {
+		/**
+		 * This lambda expression is called for all MethodInvocations "next()" in each Body of WhileStatements found above
+		 */
+		String name=(String) holder.get("initvarname");
+		Expression element2 = ((MethodInvocation)node).getExpression();
+		SimpleName sn= ASTNodes.as(element2, SimpleName.class);
+		if (sn !=null) {
+			String identifier = sn.getIdentifier();
+			if(!name.equals(identifier))
+				return true;
+			if(name.equals(holder.get("whilevarname"))) {
+				System.out.println("=====================");
+				System.out.println("iterator: "+holder.get("init").toString().trim());
+				System.out.println("while: "+holder.get("while").toString().trim());
+				System.out.println("next: "+node.toString().trim());
+			}
+		}
+		return true;
+	}).build(cunit2);
+```

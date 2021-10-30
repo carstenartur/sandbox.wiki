@@ -215,6 +215,27 @@ Because of some new features the amount of parameters changed.
 	});
 	hv.build(cunit1);
 ```
+Instead of method references you can of course use lambda expresssions
+
+```java
+	...
+	Set<ASTNode> nodesprocessed = null;
+	HelperVisitor<ReferenceHolder<String,NodeFound>,String,NodeFound> hv = new HelperVisitor<>(nodesprocessed, new ReferenceHolder<String, NodeFound>());
+	VisitorEnum.stream().forEach(ve -> {
+		hv.add(ve, (node, holder) -> {
+			String x = "Start "+node.getNodeType() + " :" + node;
+			System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+			return true;
+		});
+	});
+	VisitorEnum.stream().forEach(ve -> {
+		hv.addEnd(ve, (node, holder) -> {
+			String x = "End   "+node.getNodeType() + " :" + node;
+			System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+		});
+	});
+	hv.build(cunit1);
+```
 
 # ASTVisitor for all kinds of nodes (simplified version)
 ## Old way to use visitor

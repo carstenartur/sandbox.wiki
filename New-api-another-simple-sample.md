@@ -291,3 +291,69 @@ In this variant we use the method of `HelperVisitor` that has one parameter for 
 	});
 	hv.build(cunit2);
 ```
+
+# ASTVisitor for all kinds of nodes (further simplified version)
+## Old way to use visitor
+
+```java
+	private Boolean astnodeprocesser(ASTNode node) {
+		String x = "Start "+node.getNodeType() + " :" + node;
+		System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+		return true;
+	}
+
+	...
+	ASTVisitor astvisitor=new ASTVisitor() {
+		
+		@Override
+		public void endVisit(AnnotationTypeDeclaration node) {
+			VisitorTest.this.astnodeprocessor(node);
+		}
+
+		@Override
+		public boolean visit(AnnotationTypeDeclaration node) {
+			return VisitorTest.this.astnodeprocessor(node);
+		}
+			
+		@Override
+		public void endVisit(AnonymousClassDeclaration node) {
+			VisitorTest.this.astnodeprocessor(node);
+		}
+			
+		@Override
+		public boolean visit(AnonymousClassDeclaration node) {
+			return VisitorTest.this.astnodeprocessor(node);
+		}
+
+		...
+		// <List of n overwritten visitor stubs>
+			
+	};
+	cunit1.accept(astvisitor);
+```
+
+## New way to use visitor
+
+Central class here is `HelperVisitor`.
+Because of some new features the amount of parameters changed.
+1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
+
+In this variant we use the method of `HelperVisitor` that has one parameter for `visit`and one for `visitend`.
+
+```java
+	private Boolean astnodeprocesser(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
+		String x = "Start "+node.getNodeType() + " :" + node;
+		System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+		return true;
+	}
+	
+	...
+	Set<ASTNode> nodesprocessed = null;
+	HelperVisitor<ReferenceHolder<String,NodeFound>,String,NodeFound> hv = new HelperVisitor<>(nodesprocessed, new ReferenceHolder<>());
+	VisitorEnum.stream().forEach(ve -> {
+		hv.add(ve, this::astnodeprocessor,this::astnodeprocessor);
+	});
+	hv.build(cunit2);
+```

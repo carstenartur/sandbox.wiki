@@ -117,7 +117,7 @@ Because of some new features the amount of parameters changed.
 	});
 ```
 
-The code given writes a list to sysout which the amount of occurence of each kind of node like this
+The code given writes a list to sysout. The first column is the node and the second the character position.
 
 `
 Collection<String> arr	78	class org.eclipse.jdt.core.dom.SingleVariableDeclaration

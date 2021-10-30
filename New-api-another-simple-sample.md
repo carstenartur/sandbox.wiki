@@ -451,6 +451,7 @@ Because of some new features the amount of parameters changed.
 2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
 3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
 
+### Using method references
 
 ```java
 	private void astnodeprocessorend(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
@@ -476,4 +477,23 @@ Because of some new features the amount of parameters changed.
 		hv.add(ve, this::astnodeprocessor,this::astnodeprocessorend);
 	});
 	hv.build(cunit1);
+```
+
+### Using lambda expressions
+
+```java
+	EnumSet<VisitorEnum> myset = EnumSet.of(
+			VisitorEnum.SingleVariableDeclaration,
+			VisitorEnum.VariableDeclarationExpression,
+			VisitorEnum.VariableDeclarationStatement,
+			VisitorEnum.VariableDeclarationFragment);
+	ReferenceHolder<ASTNode, String> dataholder = new ReferenceHolder<>();
+	BiPredicate<ASTNode, ReferenceHolder<ASTNode, String>> bs =(node,holder)->{
+		System.out.printf("%-40s %s%n","Start "+node.getNodeType() + " :" + node,ASTNode.nodeClassForType(node.getNodeType()));
+		return false;
+	};
+	BiConsumer<ASTNode, ReferenceHolder<ASTNode, String>> bc = (node,holder)->{
+		System.out.printf("%-40s %s%n","End   "+node.getNodeType() + " :" + node,ASTNode.nodeClassForType(node.getNodeType()));
+	};
+	HelperVisitor.callVisitor(cunit1, myset, dataholder,null, bs, bc);
 ```

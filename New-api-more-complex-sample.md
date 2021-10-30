@@ -26,6 +26,7 @@ Because of some new features the amount of parameters changed.
 	}
 ```
 
+The code given writes a list to sysout which the amount of occurence of each kind of node like this
 
 	2	VariableDeclarationFragment
 	8	ExpressionStatement

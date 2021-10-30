@@ -1,5 +1,6 @@
 Old way to use visitor
 
+```java
 	private boolean handleMethodInvocation(MethodInvocation assignment, ReferenceHolder<String,NodeFound> holder) {
 		System.out.println(assignment);
 		return true;
@@ -13,9 +14,11 @@ Old way to use visitor
 		}
 	};
 	cunit1.accept(astvisitor);
+```
 
 new way to use visitor
 
+```java
 	private boolean handleMethodInvocation(MethodInvocation assignment, ReferenceHolder<String,NodeFound> holder) {
 		System.out.println(assignment);
 		return true;
@@ -26,4 +29,4 @@ new way to use visitor
 	HelperVisitor<ReferenceHolder<String,NodeFound>,String,NodeFound> hv = new HelperVisitor<>(nodesprocessed, new ReferenceHolder<>());
 	hv.addMethodInvocation(this::handleMethodInvocation);
 	hv.build(cunit1);
-
+```

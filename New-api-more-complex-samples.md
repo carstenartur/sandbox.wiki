@@ -207,3 +207,8 @@ The following points are important to understand the code
 		return true;
 	}).build(cunit2);
 ```
+
+In this case we find all 
+1. "next" method calls
+2. following a "while" 
+3. following a variable declaration statement of type `Iterator`

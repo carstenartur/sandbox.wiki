@@ -119,10 +119,10 @@ Because of some new features the amount of parameters changed.
 
 The code given writes a list to sysout which the amount of occurence of each kind of node like this
 
-	```
+`
 Collection<String> arr	78	class org.eclipse.jdt.core.dom.SingleVariableDeclaration
 Collection coll=null;
 	106	class org.eclipse.jdt.core.dom.VariableDeclarationStatement
 String var	137	class org.eclipse.jdt.core.dom.SingleVariableDeclaration
 coll=null	117	class org.eclipse.jdt.core.dom.VariableDeclarationFragment
-```
+`

@@ -1,4 +1,4 @@
-Old way to use visitor
+# Old way to use visitor
 
 ```java
 	private boolean handleMethodInvocation(MethodInvocation assignment) {
@@ -16,7 +16,7 @@ Old way to use visitor
 	cunit1.accept(astvisitor);
 ```
 
-New way to use visitor
+# New way to use visitor
 
 Central class here is `HelperVisitor`.
 Because of some new features the amount of parameters changed.

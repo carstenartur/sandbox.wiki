@@ -126,3 +126,18 @@ Collection coll=null;
 String var	137	class org.eclipse.jdt.core.dom.SingleVariableDeclaration
 coll=null	117	class org.eclipse.jdt.core.dom.VariableDeclarationFragment
 `
+# Modify search while searching
+
+```java
+	Set<ASTNode> nodesprocessed = null;
+	HelperVisitor<ReferenceHolder<String,NodeFound>,String,NodeFound> hv = new HelperVisitor<>(nodesprocessed, new ReferenceHolder<>());
+	hv.addMethodInvocation("println",(node, holder) -> {
+		System.out.println("Start "+node.getNodeType() + " :" + node);
+		return true;
+	});
+	hv.addMethodInvocation((node, holder) -> {
+		System.out.println("End "+node.getNodeType() + " :" + node);
+		holder.getHelperVisitor().removeVisitor(VisitorEnum.MethodInvocation);
+	});
+	hv.build(cunit1);
+```

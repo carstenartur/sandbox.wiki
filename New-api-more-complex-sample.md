@@ -5,6 +5,8 @@ Because of some new features the amount of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
 2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
 
+## Using visit and visitend
+
 ```java
 	Set<ASTNode> nodesprocessed = null;
 	ReferenceHolder<VisitorEnum, Integer> dataholder = new ReferenceHolder<>();
@@ -47,3 +49,41 @@ The code given writes a list to sysout which the amount of occurence of each kin
 	8	SimpleType
 	2	CompilationUnit
 	2	PackageDeclaration
+
+## Only using visit
+
+```java
+	private void countVisits(ASTNode node, ReferenceHolder<VisitorEnum, Integer> holder) {
+		holder.merge(VisitorEnum.fromNode(node), 1, Integer::sum);
+	}
+
+	ReferenceHolder<VisitorEnum, Integer> dataholder = new ReferenceHolder<>();
+	HelperVisitor.callVisitor(cunit1, EnumSet.allOf(VisitorEnum.class), dataholder,null, this::countVisits);
+
+	/**
+	 * Presenting result
+	 */
+	dataholder.entrySet().stream().forEach(entry->{
+		System.out.println(entry.getValue()+"\t"+entry.getKey().name());
+	});
+```
+
+`1	VariableDeclarationStatement
+4	SimpleType
+1	NullLiteral
+1	MethodDeclaration
+1	PrimitiveType
+1	EnhancedForStatement
+2	SingleVariableDeclaration
+1	VariableDeclarationFragment
+2	Block
+1	CompilationUnit
+1	ImportDeclaration
+1	PackageDeclaration
+4	MethodInvocation
+5	QualifiedName
+2	Modifier
+29	SimpleName
+1	TypeDeclaration
+4	ExpressionStatement
+1	ParameterizedType`

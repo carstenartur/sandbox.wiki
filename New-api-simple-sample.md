@@ -1,5 +1,11 @@
 Old way to use visitor
 
+	private boolean handleMethodInvocation(MethodInvocation assignment, ReferenceHolder<String,NodeFound> holder) {
+		System.out.println(assignment);
+		return true;
+	}
+
+	...
 	ASTVisitor astvisitor=new ASTVisitor() {
 		@Override
 		public boolean visit(MethodInvocation node) {

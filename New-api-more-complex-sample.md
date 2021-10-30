@@ -68,22 +68,24 @@ The code given writes a list to sysout which the amount of occurence of each kin
 	});
 ```
 
-`1	VariableDeclarationStatement
-4	SimpleType
-1	NullLiteral
-1	MethodDeclaration
-1	PrimitiveType
-1	EnhancedForStatement
-2	SingleVariableDeclaration
-1	VariableDeclarationFragment
-2	Block
-1	CompilationUnit
-1	ImportDeclaration
-1	PackageDeclaration
-4	MethodInvocation
-5	QualifiedName
-2	Modifier
-29	SimpleName
-1	TypeDeclaration
-4	ExpressionStatement
-1	ParameterizedType`
+The code given writes a list to sysout which the amount of occurence of each kind of node like this
+
+	1	VariableDeclarationStatement
+	4	SimpleType
+	1	NullLiteral
+	1	MethodDeclaration
+	1	PrimitiveType
+	1	EnhancedForStatement
+	2	SingleVariableDeclaration
+	1	VariableDeclarationFragment
+	2	Block
+	1	CompilationUnit
+	1	ImportDeclaration
+	1	PackageDeclaration
+	4	MethodInvocation
+	5	QualifiedName
+	2	Modifier
+	29	SimpleName
+	1	TypeDeclaration
+	4	ExpressionStatement
+	1	ParameterizedType

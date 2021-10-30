@@ -160,7 +160,12 @@ Here we search for all variable declarations with type `Iterator`.
 
 # More complex sample of fluent style for visiting with `ASTProcessor`
 
-Here we search for all variable declarations with type `Iterator`. 
+Here we search for all variable declarations with type `Iterator`.
+
+The following points are important to understand the code
+1. the third parameter of the method `callVariableDeclarationStatementVisitor` is providing a `Function` to navigate from the found node to another node. This way you can change the node the next fluent call is starting on. You can leave it out. In that case it is just starting with implicit visitor of next fluent call on the found node itself.
+2. the first parameter of the method `callMethodInvocationVisitor` allows to specify the method name to consider in the method visit. Without it you would have to determine the method in your handler lambda expression.
+3. all fluent calls are creating a visitor that runs on all nodes below starting with the node from the fluent call before in the usual way.
 
 ```java
 	ReferenceHolder<String, Object> dataholder = new ReferenceHolder<>();

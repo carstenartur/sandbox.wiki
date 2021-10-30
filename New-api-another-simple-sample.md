@@ -381,3 +381,99 @@ In this variant we use the method of `HelperVisitor` that has one parameter for 
 	});
 	hv.build(cunit2);
 ```
+# ASTVisitor for a specific collection of nodes
+## Old way to use visitor
+
+```java
+	private void astnodeprocessorend(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
+		String x = "End   "+node.getNodeType() + " :" + node;
+		System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+	}
+
+	private Boolean astnodeprocesser(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
+		String x = "Start "+node.getNodeType() + " :" + node;
+		System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+		return true;
+	}
+
+	...
+	ASTVisitor astvisitor=new ASTVisitor() {
+		
+		@Override
+		public void endVisit(SingleVariableDeclaration node) {
+			VisitorTest.this.astnodeprocessorend(node,null);
+		}
+
+		@Override
+		public boolean visit(SingleVariableDeclaration node) {
+			return VisitorTest.this.astnodeprocessor(node,null);
+		}
+			
+		@Override
+		public void endVisit(VariableDeclarationExpression node) {
+			VisitorTest.this.astnodeprocessorend(node,null);
+		}
+			
+		@Override
+		public boolean visit(VariableDeclarationExpression node) {
+			return VisitorTest.this.astnodeprocessor(node,null);
+		}
+
+		@Override
+		public void endVisit(VariableDeclarationStatement node) {
+			VisitorTest.this.astnodeprocessorend(node,null);
+		}
+
+		@Override
+		public boolean visit(VariableDeclarationStatement node) {
+			return VisitorTest.this.astnodeprocessor(node,null);
+		}
+			
+		@Override
+		public void endVisit(VariableDeclarationFragment node) {
+			VisitorTest.this.astnodeprocessorend(node,null);
+		}
+			
+		@Override
+		public boolean visit(VariableDeclarationFragment node) {
+			return VisitorTest.this.astnodeprocessor(node,null);
+		}
+			
+	};
+	cunit1.accept(astvisitor);
+```
+
+## New way to use visitor
+
+Central class here is `HelperVisitor`.
+Because of some new features the amount of parameters changed.
+1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
+
+
+```java
+	private void astnodeprocessorend(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
+		String x = "End   "+node.getNodeType() + " :" + node;
+		System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+	}
+
+	private Boolean astnodeprocesser(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
+		String x = "Start "+node.getNodeType() + " :" + node;
+		System.out.printf("%-40s %s%n",x,ASTNode.nodeClassForType(node.getNodeType()));
+		return true;
+	}
+	
+	...
+	Set<ASTNode> nodesprocessed = null;
+	HelperVisitor<ReferenceHolder<String,NodeFound>,String,NodeFound> hv = new HelperVisitor<>(nodesprocessed, new ReferenceHolder<>());
+	EnumSet<VisitorEnum> myset = EnumSet.of(
+			VisitorEnum.SingleVariableDeclaration,
+			VisitorEnum.VariableDeclarationExpression,
+			VisitorEnum.VariableDeclarationStatement,
+			VisitorEnum.VariableDeclarationFragment);
+	myset.forEach(ve -> {
+		hv.add(ve, this::astnodeprocessor,this::astnodeprocessorend);
+	});
+	hv.build(cunit1);
+```

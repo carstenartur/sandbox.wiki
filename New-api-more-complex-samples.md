@@ -212,3 +212,4 @@ In this case we find all
 1. "next" method calls
 2. following a "while" 
 3. following a variable declaration statement of type `Iterator`
+in the given code. So with one call you extract all while loops running on `Iterator`.

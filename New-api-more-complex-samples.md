@@ -89,3 +89,40 @@ The code given writes a list to sysout which the amount of occurence of each kin
 	1	TypeDeclaration
 	4	ExpressionStatement
 	1	ParameterizedType
+
+# Collect information about nodes and present it
+
+Central class here is `HelperVisitor`.
+Because of some new features the amount of parameters changed.
+1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+
+## Using visit and visitend
+
+```java
+	ReferenceHolder<ASTNode, Integer> dataholder = new ReferenceHolder<>();
+	HelperVisitor.callVisitor(cunit1,EnumSet.of(
+		VisitorEnum.SingleVariableDeclaration,
+		VisitorEnum.VariableDeclarationExpression,
+		VisitorEnum.VariableDeclarationStatement,
+		VisitorEnum.VariableDeclarationFragment), dataholder,null, (node,holder)->{
+			holder.put(node, node.getStartPosition());
+	});
+
+	/**
+	 * Presenting result
+	 */
+	dataholder.entrySet().stream().forEach(entry->{
+		System.out.println(entry.getKey()+"\t"+entry.getValue()+"\t"+ASTNode.nodeClassForType(entry.getKey().getNodeType()));
+	});
+```
+
+The code given writes a list to sysout which the amount of occurence of each kind of node like this
+
+	```
+Collection<String> arr	78	class org.eclipse.jdt.core.dom.SingleVariableDeclaration
+Collection coll=null;
+	106	class org.eclipse.jdt.core.dom.VariableDeclarationStatement
+String var	137	class org.eclipse.jdt.core.dom.SingleVariableDeclaration
+coll=null	117	class org.eclipse.jdt.core.dom.VariableDeclarationFragment
+```

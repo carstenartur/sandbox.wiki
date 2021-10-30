@@ -26,22 +26,23 @@ Because of some new features the amount of parameters changed.
 	}
 ```
 
-2	VariableDeclarationFragment
-8	ExpressionStatement
-2	TypeDeclaration
-4	SingleVariableDeclaration
-8	MethodInvocation
-10	QualifiedName
-2	MethodDeclaration
-2	ImportDeclaration
-58	SimpleName
-2	PrimitiveType
-2	VariableDeclarationStatement
-2	ParameterizedType
-4	Modifier
-4	Block
-2	NullLiteral
-2	EnhancedForStatement
-8	SimpleType
-2	CompilationUnit
-2	PackageDeclaration
+
+	2	VariableDeclarationFragment
+	8	ExpressionStatement
+	2	TypeDeclaration
+	4	SingleVariableDeclaration
+	8	MethodInvocation
+	10	QualifiedName
+	2	MethodDeclaration
+	2	ImportDeclaration
+	58	SimpleName
+	2	PrimitiveType
+	2	VariableDeclarationStatement
+	2	ParameterizedType
+	4	Modifier
+	4	Block
+	2	NullLiteral
+	2	EnhancedForStatement
+	8	SimpleType
+	2	CompilationUnit
+	2	PackageDeclaration

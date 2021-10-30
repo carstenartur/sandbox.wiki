@@ -51,9 +51,9 @@ Because of some new features the amount of parameters changed.
 	ASTVisitor astvisitor=new ASTVisitor() {
 		@Override
 		public boolean visit(MethodInvocation node) {
-		if(!node.getName().getIdentifier().equals(name))
-			return true;
-		return VisitorTest.this.handleMethodInvocation(node);
+			if(!node.getName().getIdentifier().equals(name))
+				return true;
+			return VisitorTest.this.handleMethodInvocation(node);
 		}
 	};
 	cunit1.accept(astvisitor);

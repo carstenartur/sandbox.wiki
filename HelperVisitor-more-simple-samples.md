@@ -19,10 +19,10 @@
 
 ## New way to use visitor
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 
 ```java
 	private boolean handleMethodInvocation(MethodInvocation assignment, ReferenceHolder<String,NodeFound> holder) {
@@ -37,7 +37,7 @@ Because of some new features the amount of parameters changed.
 	hv.build(cunit1);
 ```
 
-# MethodInvocation on method with given name "add"
+# MethodInvocation on method with the given name "add"
 ## Old way to use visitor
 
 ```java
@@ -61,10 +61,10 @@ Because of some new features the amount of parameters changed.
 
 ## New way to use visitor
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 3. When adding the method reference we can give parameter for method name "add"
 
 ```java
@@ -80,10 +80,10 @@ Because of some new features the amount of parameters changed.
 	hv.build(cunit1);
 ```
 
-# MethodInvocation on method with given name "add" - run two handlers explicitly
+# MethodInvocation on method with the given name "add" - run two handlers explicitly
 ## Old way to use visitor
 
-This code is not really the same as what is shown in the sample for the new way. It is here just to illustrate that code gets more complex without the new api. To be the same it needs even more code.
+This code is not really the same as what is shown in the sample for the new way. It is here just to illustrate that code gets more complex without the new API. To be the same it needs even more code.
 
 ```java
 	private boolean handleMethodInvocation(MethodInvocation assignment) {
@@ -115,10 +115,10 @@ This code is not really the same as what is shown in the sample for the new way.
 
 ## New way to use visitor
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 3. When adding the method reference we can give parameter for method name "add"
 
 ```java
@@ -186,10 +186,10 @@ Because of some new features the amount of parameters changed.
 
 ## New way to use visitor
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
 
 ### Using method references
@@ -218,7 +218,7 @@ Because of some new features the amount of parameters changed.
 	hv.build(cunit1);
 ```
 ### Using lambda expressions
-Instead of method references you can of course use lambda expresssions
+Instead of method references you can of course use lambda expressions
 
 ```java
 	...
@@ -287,13 +287,13 @@ Instead of method references you can of course use lambda expresssions
 
 ## New way to use visitor
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
 
-In this variant we use the method of `HelperVisitor` that has one parameter for `visit`and one for `visitend`.
+In this variant, we use the method of `HelperVisitor` that has one parameter for `visit`and one for `visitend`.
 
 ```java
 	private void astnodeprocessorend(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
@@ -358,13 +358,13 @@ In this variant we use the method of `HelperVisitor` that has one parameter for 
 
 ## New way to use visitor
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
 
-In this variant we use the method of `HelperVisitor` that has one parameter for `visit`and one for `visitend`.
+In this variant, we use the method of `HelperVisitor` that has one parameter for `visit`and one for `visitend`.
 
 ```java
 	private Boolean astnodeprocesser(ASTNode node, ReferenceHolder<String,NodeFound> holder) {
@@ -445,10 +445,10 @@ In this variant we use the method of `HelperVisitor` that has one parameter for 
 
 ## New way to use visitor
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 3. `VisitorEnum` is an enum containing all possible kinds of nodes. You can iterate on it to add visitors for all possible nodetypes.
 
 ### Using method references

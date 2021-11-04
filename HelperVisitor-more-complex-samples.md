@@ -1,9 +1,9 @@
-# Count all nodes and give out a list of number of occurences
+# Count all nodes and give out a list of the number of occurrences
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 
 ## Using visit and visitend
 
@@ -28,7 +28,7 @@ Because of some new features the amount of parameters changed.
 	}
 ```
 
-The code given writes a list to sysout which the amount of occurence of each kind of node like this
+The code given writes a list to sysout with the amount of occurrences of each kind of node like this
 
 	2	VariableDeclarationFragment
 	8	ExpressionStatement
@@ -68,7 +68,7 @@ The code given writes a list to sysout which the amount of occurence of each kin
 	});
 ```
 
-The code given writes a list to sysout which the amount of occurence of each kind of node like this
+The code given writes a list to sysout with the amount of occurrences of each kind of node like this
 
 	1	VariableDeclarationStatement
 	4	SimpleType
@@ -92,10 +92,10 @@ The code given writes a list to sysout which the amount of occurence of each kin
 
 # Collect information about nodes and present it
 
-Central class here is `HelperVisitor`.
-Because of some new features the amount of parameters changed.
+The central class here is `HelperVisitor`.
+Because of some new features, the number of parameters changed.
 1. `ReferenceHolder` is a working object to hold information that is needed while visiting the nodes in the tree. You can use it to collect information or to share information.
-2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This datastructure is responsible to remember a node has already got a change and is not processed twice.
+2. `Set<ASTNode> nodesprocessed` is to make sure that processing (changing) a node is not done twice. For cleanups/quickfixes you should not apply two different cleanups at the same time to the same node. This data structure is responsible to remember a node has already got a change and is not processed twice.
 
 ## Using visit and visitend
 
@@ -117,7 +117,7 @@ Because of some new features the amount of parameters changed.
 	});
 ```
 
-The code given writes a list to sysout. The first column is the node and the second the character position.
+The code given writes a list to sysout. The first column is the node and the second is the character position.
 
 `
 Collection<String> arr	78	class org.eclipse.jdt.core.dom.SingleVariableDeclaration

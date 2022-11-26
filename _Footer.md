@@ -1,4 +1,4 @@
-# sandbox project
+# Sandbox project
 
 ## Progress monitor cleanup
 

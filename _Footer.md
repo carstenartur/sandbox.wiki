@@ -4,7 +4,8 @@
 
 Before
 
-```java     void someMethod(IProgressMonitor pm) {
+```java
+        void someMethod(IProgressMonitor pm) {
         pm.beginTask("Main Task", 100);
         SubProgressMonitor subMonitor1= new SubProgressMonitor(pm, 60);
         try {
@@ -22,7 +23,8 @@ Before
 
 After
 
-```java     void someMethod(IProgressMonitor pm) {
+```java
+     void someMethod(IProgressMonitor pm) {
         SubMonitor subMonitor = SubMonitor.convert(pm, "Main Task", 100);
         doSomeWork(subMonitor.split(60));
         doSomeMoreWork(subMonitor.split(40));

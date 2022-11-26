@@ -22,7 +22,7 @@ Before
 
 After
 
-```java void someMethod(IProgressMonitor pm) {
+```javavoid someMethod(IProgressMonitor pm) {
         SubMonitor subMonitor = SubMonitor.convert(pm, "Main Task", 100);
         doSomeWork(subMonitor.split(60));
         doSomeMoreWork(subMonitor.split(40));

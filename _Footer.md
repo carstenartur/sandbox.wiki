@@ -19,7 +19,8 @@ Before
         } finally {
            subMonitor2.done();
         }
-     }```
+     }
+```
 
 After
 
@@ -28,5 +29,6 @@ After
         SubMonitor subMonitor = SubMonitor.convert(pm, "Main Task", 100);
         doSomeWork(subMonitor.split(60));
         doSomeMoreWork(subMonitor.split(40));
-     }```
+     }
+```
 

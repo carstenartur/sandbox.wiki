@@ -5,7 +5,7 @@
 Before
 
 ```java
-        void someMethod(IProgressMonitor pm) {
+     void someMethod(IProgressMonitor pm) {
         pm.beginTask("Main Task", 100);
         SubProgressMonitor subMonitor1= new SubProgressMonitor(pm, 60);
         try {

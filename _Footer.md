@@ -2,6 +2,8 @@
 
 ## Progress monitor cleanup
 
+since Neon (4.6)
+
 Before
 
 ```java

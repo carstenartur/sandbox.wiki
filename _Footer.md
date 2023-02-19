@@ -6,6 +6,8 @@
 
 ## [Encoding cleanup](https://github.com/carstenartur/sandbox/wiki/Encoding-Quickfix)
 
+## [Extra Search](https://github.com/carstenartur/sandbox/wiki/Extra-search)
+
 ## API
 
 ### [ASTProcessor samples](https://github.com/carstenartur/sandbox/wiki/ASTProcessor-samples)

@@ -29,3 +29,5 @@ After
         doSomeMoreWork(subMonitor.split(40));
      }
 ```
+
+Sourcecode for this cleanup can be found at [JFacePlugin.java](https://github.com/carstenartur/sandbox/blob/main/sandbox_jface_cleanup/src/org/sandbox/jdt/internal/corext/fix/helper/JFacePlugin.java)

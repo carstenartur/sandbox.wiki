@@ -1,5 +1,5 @@
 # Sandbox project
 
-## [Progress Monitor](https://github.com/carstenartur/sandbox/wiki/Progress-Monitor)
+## [Progress Monitor cleanup](https://github.com/carstenartur/sandbox/wiki/Progress-Monitor)
 
-## [Platform status cleanup](https://github.com/carstenartur/sandbox/wiki/Platform-Status)
+## [Platform Status cleanup](https://github.com/carstenartur/sandbox/wiki/Platform-Status)

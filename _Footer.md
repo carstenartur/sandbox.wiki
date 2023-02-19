@@ -4,6 +4,8 @@
 
 ## [Platform Status cleanup](https://github.com/carstenartur/sandbox/wiki/Platform-Status)
 
+## [Encoding Cleanup](https://github.com/carstenartur/sandbox/wiki/Encoding-Quickfix)
+
 ## API
 
 ### [ASTProcessor samples](https://github.com/carstenartur/sandbox/wiki/ASTProcessor-samples)

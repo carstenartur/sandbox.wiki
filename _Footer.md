@@ -8,6 +8,8 @@
 
 ### [ASTProcessor samples](https://github.com/carstenartur/sandbox/wiki/ASTProcessor-samples)
 
+### [HelperVisitor sample](https://github.com/carstenartur/sandbox/wiki/HelperVisitor-sample)
+
 ### [HelperVisitor more simple samples](https://github.com/carstenartur/sandbox/wiki/HelperVisitor-more-simple-samples)
 
 ### [HelperVisitor more complex samples](https://github.com/carstenartur/sandbox/wiki/HelperVisitor-more-complex-samples)

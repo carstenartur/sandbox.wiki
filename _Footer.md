@@ -7,3 +7,5 @@
 ## API
 
 ### [ASTProcessor samples](https://github.com/carstenartur/sandbox/wiki/ASTProcessor-samples)
+
+### [HelperVisitor more complex samples](https://github.com/carstenartur/sandbox/wiki/HelperVisitor-more-complex-samples)

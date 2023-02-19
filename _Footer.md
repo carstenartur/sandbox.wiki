@@ -6,6 +6,8 @@
 
 ## [Encoding cleanup](https://github.com/carstenartur/sandbox/wiki/Encoding-Quickfix)
 
+## [Functional Converter cleanup](https://github.com/carstenartur/sandbox/wiki/Functional-Converter)
+
 ## [Extra Search](https://github.com/carstenartur/sandbox/wiki/Extra-search)
 
 ## API

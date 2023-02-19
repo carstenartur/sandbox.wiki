@@ -4,7 +4,7 @@
 
 ## [Platform Status cleanup](https://github.com/carstenartur/sandbox/wiki/Platform-Status)
 
-## [Encoding Cleanup](https://github.com/carstenartur/sandbox/wiki/Encoding-Quickfix)
+## [Encoding cleanup](https://github.com/carstenartur/sandbox/wiki/Encoding-Quickfix)
 
 ## API
 

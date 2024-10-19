@@ -1837,3 +1837,196 @@ public boolean visit(ImportDeclaration node) {
 
 ### Fazit:
 Der Vergleich sollte nur mit `"org.junit.Assert"` erfolgen, unabhängig davon, ob es sich um einen statischen oder nicht-statischen Import handelt. Die Unterscheidung erfolgt dann ausschließlich über `node.isStatic()`. So wird sichergestellt, dass statische Importe korrekt behandelt werden, ohne dass der Vergleich fehlschlägt.
+
+# **`Bei deinem Code zur Behandlung von Assert Methoden werden Methoden mit maximal 3 Parametern berücksichtigt. Gibt es nicht auch Assert Methoden mit mehr als 3 Parametern?`**
+
+Ja, du hast recht! Es gibt **JUnit 4 Assert-Methoden**, die **mehr als drei Parameter** haben, insbesondere bei den Methoden, die Arrays oder Floating-Point-Vergleiche betreffen. Einige dieser Methoden sehen wie folgt aus:
+
+- `assertArrayEquals(String message, boolean[] expecteds, boolean[] actuals)` (hat 4 Parameter)
+- `assertEquals(String message, double expected, double actual, double delta)` (hat 4 Parameter)
+- `assertEquals(double expected, double actual, double delta)` (hat 3 Parameter)
+
+In diesen Fällen sind die Parameter wie folgt zuzuordnen:
+
+1. **Message** (falls vorhanden) als erster Parameter.
+2. **Expected-Wert**.
+3. **Actual-Wert**.
+4. **Delta-Wert** (bei Floating-Point-Vergleichen).
+
+### Vorgehensweise zur Anpassung für Methoden mit mehr als 3 Parametern:
+
+Die Anpassung muss sicherstellen, dass der **"message"**-Parameter immer an die letzte Stelle verschoben wird, und dabei auch auf die Parameter wie `delta` oder `expected`/`actual` Rücksicht genommen wird.
+
+### Beispielcode zur Behandlung von Assert-Methoden mit mehr als 3 Parametern:
+
+Hier ein Beispiel, wie der Code angepasst werden kann, um auch Assert-Methoden mit mehr als drei Parametern zu behandeln:
+
+```java
+@Override
+public boolean visit(MethodInvocation node) {
+    String methodName = node.getName().getIdentifier();
+    
+    if (isJUnit4AssertMethod(methodName)) {
+        List<Expression> arguments = node.arguments();
+
+        // Prüfe die Anzahl der Parameter
+        if (arguments.size() == 2) {
+            // Behandlung für zwei Parameter: assertEquals(expected, actual)
+            // Hier keine Änderung erforderlich
+        } else if (arguments.size() == 3) {
+            // Behandlung für drei Parameter: assertEquals(String message, expected, actual)
+            reorderParameters(node, 1, 2, 0);
+        } else if (arguments.size() == 4) {
+            // Behandlung für vier Parameter: assertEquals(String message, expected, actual, delta)
+            reorderParameters(node, 1, 2, 3, 0); // expected, actual, delta, message
+        }
+        // Füge hier weitere Bedingungen hinzu, falls es noch Methoden mit mehr als 4 Parametern gibt
+    }
+    
+    return super.visit(node);
+}
+
+// Methode zum Umordnen der Parameter
+private void reorderParameters(MethodInvocation node, int... order) {
+    ListRewrite listRewrite = rewriter.getListRewrite(node, MethodInvocation.ARGUMENTS_PROPERTY);
+    List<Expression> arguments = node.arguments();
+    Expression[] newArguments = new Expression[arguments.size()];
+
+    // Die neue Reihenfolge der Argumente anwenden
+    for (int i = 0; i < order.length; i++) {
+        newArguments[i] = (Expression) ASTNode.copySubtree(node.getAST(), arguments.get(order[i]));
+    }
+
+    // Alte Argumente entfernen und durch neue ersetzen
+    for (int i = 0; i < arguments.size(); i++) {
+        listRewrite.replace((ASTNode) arguments.get(i), newArguments[i], null);
+    }
+}
+
+private boolean isJUnit4AssertMethod(String methodName) {
+    // Prüfe, ob die Methode eine JUnit 4 Assert Methode ist
+    return methodName.startsWith("assert");
+}
+```
+
+### Erklärung der Änderungen:
+
+1. **Unterscheidung nach Anzahl der Parameter**:
+   - Der Code überprüft die Anzahl der Parameter der Methode mit `arguments.size()`. Je nach Anzahl wird entschieden, wie die Parameter angeordnet werden sollen.
+   
+2. **Dreiparametrige Methoden**:
+   - Bei drei Parametern wird die übliche Neuanordnung durchgeführt: `expected`, `actual`, und `message`.
+
+3. **Vierparametrige Methoden**:
+   - Bei Methoden mit vier Parametern (wie `assertEquals(String message, expected, actual, delta)`) wird die Reihenfolge auf `expected`, `actual`, `delta`, und `message` geändert.
+
+4. **Reorder-Methode**:
+   - Die Methode `reorderParameters()` übernimmt das eigentliche Neuanordnen der Parameter. Sie erstellt eine neue Liste von Argumenten basierend auf der vorgegebenen Reihenfolge (`order`) und ersetzt die alten Argumente durch die neuen.
+
+5. **Erweiterbarkeit**:
+   - Der Code kann leicht erweitert werden, um auch Methoden mit mehr als vier Parametern zu behandeln, indem weitere Bedingungen hinzugefügt werden.
+
+### Beispiel:
+
+#### JUnit 4 (vorher):
+
+```java
+assertEquals("Fehler bei Double-Werten", 1.0, 2.0, 0.001);
+```
+
+#### JUnit 5 (nachher):
+
+```java
+assertEquals(1.0, 2.0, 0.001, "Fehler bei Double-Werten");
+```
+
+### Fazit:
+Der Code berücksichtigt nun auch Methoden mit mehr als drei Parametern, wie z.B. `assertEquals` mit `delta` oder `assertArrayEquals`. Wenn du auf weitere JUnit 4-Methoden triffst, die mehr als vier Parameter haben, kannst du diesen Ansatz weiter anpassen.
+
+# **`Mit dieser Implementierung werden die Assert Methoden assertTrue und assertFalse nicht umsortiert, wenn sie mit zwei Parametern aufgerufen werden.`**
+
+Stimmt! Die Methoden `assertTrue(String message, boolean condition)` und `assertFalse(String message, boolean condition)` sind besondere Fälle. In diesen Fällen gibt es nur **zwei Parameter**, wobei der erste Parameter die **Fehlermeldung** ist und der zweite die zu überprüfende **Bedingung**. Diese Methoden erfordern tatsächlich eine **Neuanordnung** der Parameter in JUnit 5, da die Reihenfolge geändert wurde. 
+
+Hier eine Anpassung des Codes, um auch diese Fälle korrekt zu behandeln:
+
+### Angepasster Code:
+
+```java
+@Override
+public boolean visit(MethodInvocation node) {
+    String methodName = node.getName().getIdentifier();
+    
+    if (isJUnit4AssertMethod(methodName)) {
+        List<Expression> arguments = node.arguments();
+
+        // Behandlung für Assert-Methoden mit zwei Parametern (assertTrue, assertFalse)
+        if ((methodName.equals("assertTrue") || methodName.equals("assertFalse")) && arguments.size() == 2) {
+            // Ändere die Reihenfolge der Parameter: condition, message
+            reorderParameters(node, 1, 0);
+        }
+        // Behandlung für Assert-Methoden mit drei Parametern (assertEquals mit message)
+        else if (arguments.size() == 3) {
+            reorderParameters(node, 1, 2, 0); // expected, actual, message
+        }
+        // Behandlung für Assert-Methoden mit vier Parametern (z.B. assertEquals mit delta und message)
+        else if (arguments.size() == 4) {
+            reorderParameters(node, 1, 2, 3, 0); // expected, actual, delta, message
+        }
+        // Weitere Bedingungen für Methoden mit mehr Parametern können hier hinzugefügt werden
+    }
+    
+    return super.visit(node);
+}
+
+// Methode zum Umordnen der Parameter (wie zuvor)
+private void reorderParameters(MethodInvocation node, int... order) {
+    ListRewrite listRewrite = rewriter.getListRewrite(node, MethodInvocation.ARGUMENTS_PROPERTY);
+    List<Expression> arguments = node.arguments();
+    Expression[] newArguments = new Expression[arguments.size()];
+
+    // Die neue Reihenfolge der Argumente anwenden
+    for (int i = 0; i < order.length; i++) {
+        newArguments[i] = (Expression) ASTNode.copySubtree(node.getAST(), arguments.get(order[i]));
+    }
+
+    // Alte Argumente entfernen und durch neue ersetzen
+    for (int i = 0; i < arguments.size(); i++) {
+        listRewrite.replace((ASTNode) arguments.get(i), newArguments[i], null);
+    }
+}
+
+private boolean isJUnit4AssertMethod(String methodName) {
+    // Prüfe, ob die Methode eine JUnit 4 Assert Methode ist
+    return methodName.startsWith("assert");
+}
+```
+
+### Was wurde hinzugefügt?
+
+1. **Behandlung von `assertTrue` und `assertFalse`**:
+   - Für Methoden, deren Namen `assertTrue` oder `assertFalse` ist und die **zwei Parameter** haben, wird die Reihenfolge der Parameter geändert. 
+   - In JUnit 4 lautet die Reihenfolge: `assertTrue(String message, boolean condition)`. In JUnit 5 lautet sie: `assertTrue(boolean condition, String message)`.
+   - Dasselbe gilt für `assertFalse`.
+
+2. **Zusätzliche Überprüfung der Methodennamen**:
+   - Die Methode überprüft, ob die Methode `assertTrue` oder `assertFalse` heißt. Dies wird durch die Bedingung `(methodName.equals("assertTrue") || methodName.equals("assertFalse"))` erreicht.
+
+3. **Reorder-Methode**:
+   - Die `reorderParameters()`-Methode bleibt gleich, aber in diesem Fall wird die Reihenfolge der zwei Parameter auf `condition, message` geändert (statt `message, condition`).
+
+### Beispiel:
+
+#### JUnit 4 (vorher):
+```java
+assertTrue("Fehler bei der Überprüfung", someCondition);
+assertFalse("Fehler bei der Überprüfung", someCondition);
+```
+
+#### JUnit 5 (nachher):
+```java
+assertTrue(someCondition, "Fehler bei der Überprüfung");
+assertFalse(someCondition, "Fehler bei der Überprüfung");
+```
+
+### Fazit:
+Die Anpassung berücksichtigt nun auch die Fälle von `assertTrue` und `assertFalse` mit zwei Parametern, indem die Reihenfolge der Parameter korrekt umgekehrt wird. So wird der erste Parameter (die Fehlermeldung) an die letzte Stelle verschoben, wie es in JUnit 5 erforderlich ist.

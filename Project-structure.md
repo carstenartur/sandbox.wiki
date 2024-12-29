@@ -15,3 +15,7 @@ In the sandbox project these different packages are within one project.
 The package "sandbox" just has to be changed to "jdt". It would be great if there was no need to change package names for such a transfer but this is not possible with jdt though technically the osgi library concept supports it.
 
 Common plugin code is in the project "sandbox_common" and common test code in the project "sandbox_test_commons". That is a big difference to jdt.ui where you do not have this structure.
+
+The target against the plugins are implemented you find in the project "sandbox_target".
+
+![image](https://github.com/user-attachments/assets/75a528ba-0502-410e-b551-a1a096d95604)
